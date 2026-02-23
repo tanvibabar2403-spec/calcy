@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #e2dcd6;
+        }
+
+        .calculator {
+            width: 500px;
+            margin: 100px auto;
+            padding: 10px;
+            background: rgb(254, 252, 252);
+            border: 1px solid #bcb1b1e7;
+        }
+
+        input {
+            width: 300px;
+            height: 90px;
+            font-size: 30px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100px;
+            height: 100px;
+            font-size: 30px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <!-- Display -->
+    <input type="text" id="result" readonly>
+
+    <br>
+
+    <!-- Number Buttons -->
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+    <button onclick="addNumber('/')">/</button>
+
+    <br>
+
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+    <button onclick="addNumber('*')">*</button>
+
+    <br>
+
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+    <button onclick="addNumber('-')">-</button>
+
+    <br>
+
+    <button onclick="addNumber('0')">0</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="clearScreen()">C</button>
+    <button onclick="addNumber('+')">+</button>
+</div>
+
+<script>
+    // This function adds numbers to the display
+    function addNumber(number) {
+        document.getElementById("result").value += number;
+    }
+
+    // This function calculates the result
+    function calculate() {
+        var result = document.getElementById("result").value;
+        document.getElementById("result").value = eval(result);
+    }
+
+    // This function clears the screen
+    function clearScreen() {
+        document.getElementById("result").value = "";
+    }
+</script>
+
+</body>
+</html>
